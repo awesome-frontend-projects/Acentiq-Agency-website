@@ -1,0 +1,90 @@
+/* Google font */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-outfit: "Outfit", sans-serif;
+}
+
+@layer {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-[#FDFDFF] text-gray-600 font-outfit;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply px-4 mx-auto md:px-8 lg:px-14 2xl:max-w-screen-xl;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold leading-[1.2] text-balance text-gray-900;
+  }
+  h2 {
+    @apply text-2xl lg:text-3xl;
+  }
+  h3 {
+    @apply text-lg sm:text-xl text-white;
+  }
+  p {
+    @apply text-sm sm:text-base text-pretty;
+  }
+  .subtitle {
+    @apply text-red-500 font-semibold tracking-wider uppercase text-sm;
+  }
+  .section {
+    @apply pt-20 lg:pt-32 xl:pt-36;
+  }
+}
+
+@layer components {
+  .primary-btn {
+    @apply bg-cyan-700 text-white rounded-xl px-5 py-2.5 lg:px-6 lg:py-3 hover:bg-cyan-900 transition-colors;
+  }
+}
+
+/* Header */
+.navbar {
+  @apply lg:hidden w-full absolute top-0 left-0 flex flex-col items-center justify-center bg-neutral-50 py-4 -z-30 h-[330px]  -translate-y-full transition-transform duration-300;
+}
+.navbar.active {
+  @apply translate-y-0;
+}
+
+.overlay {
+  @apply lg:hidden fixed top-0 left-0 w-full h-screen bg-gray-800/50 backdrop-blur-2xl opacity-0 pointer-events-none transition-opacity duration-300 -z-40;
+}
+.overlay.active {
+  @apply opacity-100 pointer-events-auto;
+}
+
+/* Services Section */
+.services-card:nth-child(2) {
+  @apply bg-blue-700;
+}
+.services-card:nth-child(3) {
+  @apply bg-red-600;
+}
+
+.card:nth-child(2) .card-icon {
+  @apply bg-[rgba(104,213,133,0.20)];
+}
+.card:nth-child(3) .card-icon {
+  @apply bg-[rgba(246,75,75,0.20)];
+}
+.card:nth-child(4) .card-icon {
+  @apply bg-[rgba(22,28,45,0.20)];
+}
+
+.card:is(:nth-child(1), :nth-child(3)) {
+  @apply ml-auto;
+}
